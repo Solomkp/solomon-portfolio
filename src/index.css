@@ -1,0 +1,300 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Solomon Mkperanga — Official Brand Palette */
+  --color-background: #061020;
+  --color-surface: #0B192B;
+  --color-surface-light: #12263B;
+
+  /* Steel blue from the SM branding */
+  --color-primary: #28658A;
+  --color-primary-hover: #347DA6;
+
+  /* Silver-white typography */
+  --color-text: #F2EFE9;
+  --color-text-muted: #C6C5C4;
+  --color-border: rgba(198, 197, 196, 0.16);
+
+  /* Brand typography */
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  img {
+    display: block;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-hover);
+    outline-offset: 4px;
+  }
+}
+
+/* =========================================
+   HERO CIRCLE ANIMATIONS
+   Preserve existing hero animations.
+========================================= */
+
+.hero-circle-rotate {
+  animation: heroCircleRotate 20s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-circle-rotate-reverse {
+  animation: heroCircleRotate 28s linear infinite reverse;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-circle-rotate-slow {
+  animation: heroCircleRotate 35s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@keyframes heroCircleRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   TECHNOLOGY MARQUEE
+   Preserve existing technology animations.
+========================================= */
+
+.technology-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.technology-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.technology-marquee-left {
+  animation: technologyScrollLeft 35s linear infinite;
+}
+
+.technology-marquee-right {
+  animation: technologyScrollRight 35s linear infinite;
+}
+
+@keyframes technologyScrollLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes technologyScrollRight {
+  from {
+    transform: translateX(-25%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.technology-marquee:hover .technology-marquee-track {
+  animation-play-state: paused;
+}
+
+/* =========================================
+   SKILLS CONTINUOUS MARQUEE
+   Right-to-left infinite scrolling.
+========================================= */
+
+.skills-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.skills-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: skillsScrollLeft 35s linear infinite;
+  will-change: transform;
+}
+
+.skills-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+}
+
+.skills-marquee-item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  min-width: 170px;
+  padding: 14px 18px;
+  border: 1px solid rgba(40, 101, 138, 0.3);
+  border-radius: 12px;
+  background: #0B192B;
+  color: #F2EFE9;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.skills-marquee-item:hover {
+  border-color: #347DA6;
+  background: #12263B;
+}
+
+.skills-marquee-icon {
+  display: flex;
+  height: 42px;
+  width: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(40, 101, 138, 0.3);
+  border-radius: 10px;
+  background: #061020;
+  color: #65B8EA;
+  font-size: 25px;
+}
+
+.skills-marquee-item span {
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Seamless right-to-left movement */
+@keyframes skillsScrollLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause on hover */
+.skills-marquee:hover .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .skills-marquee-track {
+    animation-duration: 28s;
+  }
+
+  .skills-marquee-group {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .skills-marquee-item {
+    min-width: 145px;
+    padding: 11px 13px;
+    gap: 9px;
+  }
+
+  .skills-marquee-icon {
+    height: 36px;
+    width: 36px;
+    font-size: 21px;
+  }
+
+  .skills-marquee-item span {
+    font-size: 13px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-circle-rotate,
+  .hero-circle-rotate-reverse,
+  .hero-circle-rotate-slow {
+    animation: none;
+  }
+
+  .technology-marquee-track,
+  .skills-marquee-track {
+    animation: none !important;
+    transform: translateX(0);
+  }
+}
